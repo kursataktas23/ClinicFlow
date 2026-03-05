@@ -1,0 +1,22 @@
+meta {
+  name: Dispatch Survey
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/surveys/:id/dispatch
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: 
+}
+
+body:json {
+  {
+    "patientId": "",
+    "channels": ["sms", "email"]
+  }
+}

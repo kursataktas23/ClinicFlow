@@ -1,0 +1,37 @@
+meta {
+  name: Refresh Token
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/auth/refresh
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "refresh_token": "{{refreshToken}}"
+  }
+}
+
+docs {
+  # Refresh Token
+
+  Geçerli bir refresh token ile yeni access token alır.
+
+  ## Response
+  - `200` — Yeni access token döner
+  - `401` — Geçersiz veya süresi dolmuş refresh token
+}
+
+script:post-response {
+  if (res.status === 200) {
+    bru.setVar("accessToken", res.body.data.access_token);
+  }
+}

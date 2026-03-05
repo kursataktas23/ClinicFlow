@@ -1,0 +1,32 @@
+meta {
+  name: Delete Survey
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/surveys/{{surveyId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  # Delete Survey — Anket Sil
+
+  Anketi soft-delete yapar (`deleted_at` set edilir).
+
+  ## Yetki
+  Sadece `clinic_admin`
+
+  ## Kurallar
+  - İlişkili feedback'ler silinmez (tarihçe korunur)
+  - Sadece kendi kliniğinin anketi silinebilir
+
+  ## Response
+  - `204` — Silindi (no content)
+  - `404` — Anket bulunamadı
+}

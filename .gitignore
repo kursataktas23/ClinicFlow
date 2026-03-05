@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+
+.env
+.env.development
+.env.production
+.env.test
+
+*.log
+logs/
+
+.DS_Store
+Thumbs.db
+
+docs

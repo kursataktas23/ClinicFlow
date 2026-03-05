@@ -1,0 +1,60 @@
+meta {
+  name: Stripe Webhook
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/billing/webhook
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  stripe-signature: test_signature
+}
+
+body:json {
+  {
+    "id": "evt_test_1",
+    "type": "checkout.session.completed",
+    "data": {
+      "object": {
+        "id": "cs_test_1",
+        "metadata": {
+          "clinic_id": "{{clinicId}}"
+        }
+      }
+    }
+  }
+}
+
+docs {
+  # Stripe Webhook — Ödeme Bildirimi
+
+  Stripe'ın ödeme olaylarını göndereceği webhook endpoint'i.
+
+  ## Yetki
+  **Yok** — Stripe signature ile doğrulanır (`stripe-signature` header)
+
+  ## Desteklenen Eventler
+  | Event | Aksiyon |
+  |-------|---------|
+  | `checkout.session.completed` | Abonelik aktif, klinik aktif |
+  | `invoice.payment_succeeded` | Abonelik durumu `active` |
+  | `invoice.payment_failed` | Abonelik durumu `past_due` |
+  | `customer.subscription.deleted` | Klinik deaktif edilir |
+
+  ## İdempotency
+  - Her event `webhook_events` tablosunda kontrol edilir
+  - Aynı `event_id` ikinci kez işlenmez
+  - `processed = TRUE` olarak işaretlenir
+
+  ## Response
+  - `200` — Event işlendi
+  - `400` — Signature doğrulama hatası
+
+  > ⚠️ **Not:** Bu endpoint test amaçlıdır. Gerçek ortamda Stripe CLI veya
+  > Stripe Dashboard üzerinden test edilmelidir.
+}

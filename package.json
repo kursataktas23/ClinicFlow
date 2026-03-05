@@ -1,0 +1,46 @@
+{
+  "name": "clinicflow",
+  "version": "1.0.0",
+  "description": "Multi-tenant SaaS backend for clinic feedback & subscription management",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "dev": "nodemon --env-file=.env src/server.js",
+    "worker": "node --env-file=.env src/worker.js",
+    "worker:dev": "nodemon --env-file=.env src/worker.js",
+    "migrate": "node --env-file=.env src/infrastructure/db/migrate.js",
+    "seed": "node --env-file=.env src/infrastructure/db/seed.js",
+    "test": "node --env-file=.env --localstorage-file=/tmp/jest-storage --experimental-vm-modules node_modules/.bin/jest",
+    "test:coverage": "node --env-file=.env --localstorage-file=/tmp/jest-storage --experimental-vm-modules node_modules/.bin/jest --coverage",
+    "test:watch": "node --env-file=.env --localstorage-file=/tmp/jest-storage --experimental-vm-modules node_modules/.bin/jest --watch",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "bullmq": "^5.1.0",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "helmet": "^7.1.0",
+    "ioredis": "^5.3.2",
+    "jsonwebtoken": "^9.0.2",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^6.9.7",
+    "pg": "^8.11.3",
+    "stripe": "^14.11.0",
+    "twilio": "^4.20.0",
+    "winston": "^3.11.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@jest/globals": "^29.7.0",
+    "eslint": "^8.56.0",
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.2",
+    "supertest": "^6.3.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

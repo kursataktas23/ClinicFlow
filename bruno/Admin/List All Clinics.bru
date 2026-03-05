@@ -1,0 +1,41 @@
+meta {
+  name: List All Clinics
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/admin/clinics?page=1&limit=20
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+params:query {
+  page: 1
+  limit: 20
+  ~status: active
+}
+
+docs {
+  # List All Clinics — Tüm Klinikler (Admin)
+
+  Sistemdeki tüm klinikleri sayfalı olarak listeler.
+
+  ## Yetki
+  **Sadece `super_admin`**
+
+  ## Query Params
+  | Param | Tip | Açıklama |
+  |-------|-----|----------|
+  | `page` | int | Sayfa numarası |
+  | `limit` | int | Sayfa başı kayıt (max: 100) |
+  | `status` | string | Abonelik durumu filtresi |
+
+  ## Response
+  - `200` — Klinik listesi + pagination meta
+  - `403` — Yetkisiz
+}

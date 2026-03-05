@@ -1,0 +1,22 @@
+meta {
+  name: Update Patient
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/patients/:id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: 
+}
+
+body:json {
+  {
+    "fullName": "Güncel İsim",
+    "phone": "+905551234567"
+  }
+}

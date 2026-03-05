@@ -1,0 +1,22 @@
+meta {
+  name: Update Alert Status
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/ai-insights/alerts/:id/status
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: 
+}
+
+body:json {
+  {
+    "status": "acknowledged",
+    "internal_note": "Altına not eklenebilir"
+  }
+}

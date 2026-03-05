@@ -1,0 +1,25 @@
+meta {
+  name: Health Check
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://localhost:3000/health
+  body: none
+  auth: none
+}
+
+docs {
+  # Health Check
+
+  API'nin çalışıp çalışmadığını kontrol eder.
+
+  ## Response
+  ```json
+  {
+    "status": "ok",
+    "timestamp": "2024-01-01T00:00:00.000Z"
+  }
+  ```
+}

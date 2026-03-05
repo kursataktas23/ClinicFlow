@@ -1,0 +1,15 @@
+meta {
+  name: Get Survey
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/surveys/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: 
+}

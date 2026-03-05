@@ -1,0 +1,52 @@
+meta {
+  name: Create Doctor
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/users
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "doktor@testklinik.com",
+    "password": "DoktorPass123!",
+    "role": "doctor"
+  }
+}
+
+docs {
+  # Create Doctor — Doktor Oluştur
+
+  Kliniğe yeni bir doktor kullanıcısı ekler.
+
+  ## Yetki
+  `clinic_admin` veya `super_admin`
+
+  ## Kurallar
+  - Sadece `doctor` rolü oluşturulabilir
+  - `clinic_id` JWT'den alınır (otomatik)
+  - E-posta benzersiz olmalıdır
+
+  ## Response
+  - `201` — Doktor oluşturuldu
+  - `409` — E-posta zaten kayıtlı
+  - `400` — Validation hatası
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("doctorId", res.body.data.id);
+  }
+}

@@ -1,0 +1,43 @@
+meta {
+  name: Update Survey
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/surveys/{{surveyId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "title": "Güncellenmiş Anket Başlığı",
+    "is_active": true
+  }
+}
+
+docs {
+  # Update Survey — Anket Güncelle
+
+  Mevcut bir anketin başlığını veya aktiflik durumunu günceller.
+
+  ## Yetki
+  Sadece `clinic_admin`
+
+  ## Kurallar
+  - Başka kliniğin anketi güncellenemez (tenant isolation)
+  - Soft-deleted anket güncellenemez
+
+  ## Response
+  - `200` — Güncellendi
+  - `404` — Anket bulunamadı
+}

@@ -1,0 +1,28 @@
+meta {
+  name: Get My Clinic
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/clinics/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  # Get My Clinic — Klinik Profili
+
+  Giriş yapan kullanıcının bağlı olduğu kliniğin detaylarını döner.
+
+  ## Yetki
+  `clinic_admin` veya `doctor`
+
+  ## Response Alanları
+  - `id`, `name`, `subscription_status`, `subscription_plan`
+  - `subscription_ends_at`, `is_active`, `created_at`
+}

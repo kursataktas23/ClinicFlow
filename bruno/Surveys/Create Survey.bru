@@ -1,0 +1,48 @@
+meta {
+  name: Create Survey
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/surveys
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "title": "Randevu Sonrası Memnuniyet Anketi"
+  }
+}
+
+docs {
+  # Create Survey — Anket Oluştur
+
+  Yeni bir memnuniyet anketi oluşturur.
+
+  ## Yetki
+  Sadece `clinic_admin` (aktif abonelik gerekli)
+
+  ## Validation
+  - `title`: min 3, max 255 karakter
+
+  ## Response
+  - `201` — Anket oluşturuldu
+  - `400` — Validation hatası
+  - `402` — Abonelik gerekli
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("surveyId", res.body.data.id);
+  }
+}

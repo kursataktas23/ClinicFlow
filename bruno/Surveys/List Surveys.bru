@@ -1,0 +1,33 @@
+meta {
+  name: List Surveys
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/surveys?page=1&limit=20
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+params:query {
+  page: 1
+  limit: 20
+}
+
+docs {
+  # List Surveys — Anket Listesi
+
+  Kliniğe ait anketleri sayfalı olarak listeler.
+
+  ## Yetki
+  `clinic_admin` veya `doctor` (aktif abonelik gerekli)
+
+  ## Notlar
+  - Soft-deleted anketler listelenmez
+  - Tenant isolation: sadece kendi kliniğinin anketleri
+}

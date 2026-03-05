@@ -1,0 +1,40 @@
+meta {
+  name: Doctor Report
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/reports/doctor/{{doctorId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  # Doctor Report — Doktor Performans Raporu
+
+  Doktorun geri bildirim istatistiklerini döner.
+
+  ## Yetki
+  - `clinic_admin` → kliniğindeki herhangi bir doktor
+  - `doctor` → sadece kendi raporu
+
+  ## Response Alanları
+  | Alan | Açıklama |
+  |------|----------|
+  | `overall.average_rating` | Genel ortalama puan (1-5) |
+  | `overall.total_feedback` | Toplam geri bildirim sayısı |
+  | `trend_30_days` | Son 30 günlük trend |
+  | `rating_distribution` | Puan dağılımı (1-5 arası) |
+  | `monthly_trend` | Aylık trend (son 12 ay) |
+  | `recent_feedback` | Son 10 geri bildirim |
+
+  ## Response
+  - `200` — Rapor döner
+  - `403` — Yetkisiz (doktor başka doktoru göremez)
+  - `404` — Doktor bulunamadı
+}

@@ -1,0 +1,61 @@
+meta {
+  name: Submit Feedback
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/feedback/{{surveyId}}?via=link
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+params:query {
+  via: link
+}
+
+body:json {
+  {
+    "rating": 5,
+    "comment": "Çok memnun kaldım, teşekkürler!"
+  }
+}
+
+docs {
+  # Submit Feedback — Geri Bildirim Gönder
+
+  Public endpoint — hasta anket linkine tıkladığında çalışır.
+
+  ## Yetki
+  **Yok** — public endpoint, IP tabanlı rate limit uygulanır.
+
+  ## Rate Limit
+  **5 istek / saat** (IP başına)
+
+  ## İş Mantığı
+  1. Anket aktif mi kontrol
+  2. Klinik aktif mi kontrol
+  3. Klinik aboneliği aktif mi kontrol
+  4. Feedback kaydedilir
+
+  ## Query Params
+  | Param | Değerler | Açıklama |
+  |-------|----------|----------|
+  | `via` | `link`, `sms`, `email` | Gönderim kanalı |
+
+  ## Body
+  | Alan | Tip | Zorunlu | Açıklama |
+  |------|-----|---------|----------|
+  | `rating` | int(1-5) | ✅ | Yıldız puanı |
+  | `comment` | string | ❌ | Yorum (max 1000 karakter) |
+
+  ## Response
+  - `201` — Feedback kaydedildi
+  - `404` — Anket bulunamadı veya inaktif
+  - `403` — Klinik inaktif / abonelik yok
+  - `429` — Rate limit aşıldı
+}

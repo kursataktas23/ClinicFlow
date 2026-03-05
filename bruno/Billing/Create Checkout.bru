@@ -1,0 +1,34 @@
+meta {
+  name: Create Checkout
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/billing/create-checkout
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  # Create Checkout — Ödeme Oturumu Oluştur
+
+  Stripe Checkout Session oluşturur ve ödeme URL'sini döner.
+
+  ## Yetki
+  `clinic_admin`
+
+  ## İş Mantığı
+  1. Kliniğin Stripe customer'ı yoksa oluşturulur
+  2. Checkout session `subscription` modunda açılır
+  3. `payments` tablosuna `pending` kaydı eklenir
+  4. `checkout_url` döner → ön yüz bu URL'ye redirect yapar
+
+  ## Response
+  - `200` — `{ checkout_url: "https://checkout.stripe.com/..." }`
+  - `404` — Klinik bulunamadı
+}

@@ -1,0 +1,48 @@
+meta {
+  name: Register
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "admin@testklinik.com",
+    "password": "SecurePass123!",
+    "clinic_name": "Test Kliniği"
+  }
+}
+
+docs {
+  # Register — Klinik Kaydı
+
+  Yeni bir klinik ve `clinic_admin` kullanıcısı oluşturur.
+
+  ## İş Mantığı
+  1. E-posta benzersizlik kontrolü
+  2. Şifre bcrypt ile hash'lenir (salt: 12)
+  3. Clinic + User aynı transaction içinde oluşturulur
+  4. JWT access + refresh token döner
+
+  ## Response
+  - `201` — Kayıt başarılı
+  - `409` — E-posta zaten kayıtlı
+  - `400` — Validation hatası
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("accessToken", res.body.data.tokens.access_token);
+    bru.setVar("refreshToken", res.body.data.tokens.refresh_token);
+    bru.setVar("clinicId", res.body.data.clinic.id);
+  }
+}

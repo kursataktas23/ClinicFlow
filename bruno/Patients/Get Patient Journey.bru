@@ -1,0 +1,15 @@
+meta {
+  name: Get Patient Journey
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/patients/:id/journey
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: 
+}

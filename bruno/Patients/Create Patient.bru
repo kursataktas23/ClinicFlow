@@ -1,0 +1,20 @@
+meta {
+  name: Create Patient
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/patients
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "fullName": "Yeni Hasta",
+    "phone": "+905551234567",
+    "email": "hasta@örnek.com",
+    "doctorId": ""
+  }
+}

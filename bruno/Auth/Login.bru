@@ -1,0 +1,46 @@
+meta {
+  name: Login
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "admin@testklinik.com",
+    "password": "SecurePass123!"
+  }
+}
+
+docs {
+  # Login — Giriş
+
+  E-posta ve şifre ile giriş yapar, JWT token döner.
+
+  ## Güvenlik
+  - "Kullanıcı bulunamadı" ve "yanlış şifre" aynı hata mesajını döner
+  - Rate limit: 5 deneme / 15 dakika
+  - Hesap deaktifse `403` döner
+
+  ## Response
+  - `200` — Giriş başarılı, token döner
+  - `401` — Invalid credentials
+  - `403` — Account disabled
+  - `429` — Rate limit aşıldı
+}
+
+script:post-response {
+  if (res.status === 200) {
+    bru.setVar("accessToken", res.body.data.tokens.access_token);
+    bru.setVar("refreshToken", res.body.data.tokens.refresh_token);
+  }
+}
